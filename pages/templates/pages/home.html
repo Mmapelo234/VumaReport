@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>VumaReport - Home</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding: 0; 
+            background-color: #f4f4f4; 
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navigation Bar */
+        .navbar {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            padding: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+        .nav-brand {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-brand:hover {
+            transform: scale(1.05);
+            transition: transform 0.3s;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+        .nav-links a:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+        .nav-links a.active {
+            background: rgba(255,255,255,0.3);
+            font-weight: 600;
+        }
+        
+        .container { 
+            background: white; 
+            padding: 40px; 
+            border-radius: 8px; 
+            max-width: 1000px; 
+            margin: 40px auto; 
+            flex: 1;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 15px; }
+        a { color: #3498db; text-decoration: none; font-weight: bold; }
+        .btn { 
+            display: inline-block; 
+            padding: 15px 30px; 
+            background: #3498db; 
+            color: white; 
+            border-radius: 5px; 
+            margin-top: 10px; 
+            font-size: 16px;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn:hover {
+            background: #2980b9;
+        }
+        
+        /* Issue Type Selection */
+        .issue-types {
+            margin: 30px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 8px;
+        }
+        .issue-types h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .issue-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        .issue-card {
+            background: white;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .issue-card:hover {
+            border-color: #3498db;
+            background: #f0f8ff;
+            transform: translateY(-3px);
+        }
+        .issue-icon {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .issue-card p {
+            margin: 0;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        /* Location Detection */
+        .location-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f0fff4;
+            border: 2px solid #48bb78;
+            border-radius: 8px;
+        }
+        .location-section h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .location-section .section-label {
+            color: #4a5568;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            display: block;
+        }
+        .location-section p {
+            color: #4a5568;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        .location-input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            margin-bottom: 15px;
+            box-sizing: border-box;
+        }
+        .location-input::placeholder {
+            color: #a0aec0;
+        }
+        .location-btn {
+            width: 100%;
+            padding: 15px;
+            background: #047857;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .location-btn:hover {
+            background: #059669;
+        }
+        
+        /* Voice Input */
+        .voice-input {
+            margin: 20px 0;
+            padding: 20px;
+            background: #fff9e6;
+            border: 2px dashed #ffc107;
+            border-radius: 8px;
+            text-align: center;
+        }
+        .voice-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .voice-input h3 {
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        .voice-input p {
+            color: #666;
+            margin: 5px 0;
+        }
+        
+        /* USSD Code */
+        .ussd-code {
+            margin: 20px 0;
+            padding: 20px;
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            border-radius: 8px;
+        }
+        .ussd-code h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        .ussd-code p {
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .ussd-number {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        /* Photo Upload */
+        .photo-upload {
+            margin: 20px 0;
+            padding: 30px;
+            border: 3px dashed #3498db;
+            border-radius: 8px;
+            text-align: center;
+            background: #f0f8ff;
+        }
+        .photo-icon {
+            font-size: 40px;
+            margin-bottom: 10px;
+        }
+        .photo-upload h3 {
+            color: #2c3e50;
+            margin: 10px 0;
+        }
+        .photo-upload p {
+            color: #666;
+        }
+
+        /* Footer */
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 30px 20px;
+            margin-top: auto;
+            border-radius: 8px 8px 0 0;
+        }
+        .footer-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .footer-section h4 {
+            color: #3498db;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .footer-section p, .footer-section a {
+            color: #bdc3c7;
+            font-size: 14px;
+            line-height: 1.8;
+            margin: 5px 0;
+        }
+        .footer-section a:hover {
+            color: #3498db;
+            text-decoration: underline;
+        }
+        .footer-bottom {
+            max-width: 1000px;
+            margin: 20px auto 0;
+            padding-top: 20px;
+            border-top: 1px solid #34495e;
+            text-align: center;
+            color: #bdc3c7;
+            font-size: 13px;
+        }
+        .social-links {
+            margin-top: 10px;
+        }
+        .social-links a {
+            display: inline-block;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        /* Mobile Menu */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .issue-grid {
+                grid-template-columns: 1fr;
+            }
+            .container {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="/" class="nav-brand">
+                🏠 VumaReport
+            </a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">🏠 Homepage</a></li>
+                <li><a href="/reports/">📋 Reports</a></li>
+                <li><a href="/admin/">⚙️ Admin</a></li>
+            </ul>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>🏠 Welcome to VumaReport</h1>
+        <p>Report community service issues easily and track progress.</p>
+        <hr style="margin: 20px 0; border: none; border-top: 2px solid #e0e0e0;">
+        
+        <a href="/reports/" class="btn">📝 Report an Issue</a>
+        
+        <!-- Issue Type Selection -->
+        <div class="issue-types">
+            <h3>Select Issue Type</h3>
+            <div class="issue-grid">
+                <div class="issue-card">
+                    <div class="issue-icon">🗑️</div>
+                    <p>Waste Management</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">💧</div>
+                    <p>Water Issues</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">💡</div>
+                    <p>Power/Electricity</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">🛣️</div>
+                    <p>Roads Infrastructure</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">🏢</div>
+                    <p>Building Maintenance</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">🌳</div>
+                    <p>Parks & Recreation</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">🚦</div>
+                    <p>Traffic/Transport</p>
+                </div>
+                <div class="issue-card">
+                    <div class="issue-icon">❓</div>
+                    <p>Others</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Location Detection -->
+        <div class="location-section">
+            <span class="section-label">LOCATION</span>
+            <h3>Where is the issue?</h3>
+            <p>Type a suburb, street, landmark, or ward — or use your current position.</p>
+            <textarea class="location-input" rows="3" placeholder="e.g. Corner of Du Toitspan Road & Bultfontein Rd, Kimberley"></textarea>
+            <button class="location-btn">📍 Use current location</button>
+        </div>
+        
+        <!-- Photo Upload -->
+        <div class="photo-upload">
+            <div class="photo-icon">📷</div>
+            <h3>Add/Take Photo</h3>
+            <p>Tap to capture</p>
+        </div>
+        
+        <!-- Voice Input -->
+        <div class="voice-input">
+            <div class="voice-icon">🎤</div>
+            <h3>Voice Input</h3>
+            <p>isiZulu, isiXhosa, Sesotho, English</p>
+        </div>
+        
+        <!-- USSD Code -->
+        <div class="ussd-code">
+            <h3>📱 No Internet? Use USSD</h3>
+            <p>Use this USSD code to report a problem or to track it:</p>
+            <div class="ussd-number">*123*456#</div>
+        </div>
+        
+        <hr style="margin: 30px 0; border: none; border-top: 2px solid #e0e0e0;">
+        <p style="color: #666; font-size: 14px;">
+            <strong>Inclusive Design:</strong> Our system supports multiple languages, voice input, 
+            USSD for feature phones, GPS location detection, and visual issue selection for easy reporting.
+        </p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>🏛️ About VumaReport</h4>
+                <p>VumaReport is a community-driven platform for reporting and tracking local service delivery issues in South African communities.</p>
+            </div>
+            <div class="footer-section">
+                <h4>📞 Contact Us</h4>
+                <p>Email: support@vumareport.co.za</p>
+                <p>Phone: 0800 VUMA (8862)</p>
+                <p>Hours: Mon-Fri, 8am-5pm</p>
+            </div>
+            <div class="footer-section">
+                <h4>🔗 Quick Links</h4>
+                <p><a href="/">Home</a></p>
+                <p><a href="/reports/">View Reports</a></p>
+                <p><a href="/admin/">Admin Portal</a></p>
+                <p><a href="#">Privacy Policy</a></p>
+            </div>
+            <div class="footer-section">
+                <h4>📱 Follow Us</h4>
+                <p>Stay updated on community issues</p>
+                <div class="social-links">
+                    <a href="#">📘 Facebook</a>
+                    <a href="#">🐦 Twitter</a>
+                    <a href="#">📷 Instagram</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 VumaReport. All rights reserved. | Designed for Sol Plaatje University HCI Assignment</p>
+            <p>Part of NHCI63110 Human-Computer Interaction Course</p>
+        </div>
+    </footer>
+</body>
+</html>
